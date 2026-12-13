@@ -154,6 +154,10 @@ public final class StatusBarController: NSObject, NSMenuDelegate {
         updateItem.target = self
         menu.addItem(updateItem)
 
+        let sponsorItem = NSMenuItem(title: "💖 Sponsor on GitHub", action: #selector(handleOpenSponsors), keyEquivalent: "")
+        sponsorItem.target = self
+        menu.addItem(sponsorItem)
+
         let supportItem = NSMenuItem(title: "☕ Buy Me a Coffee", action: #selector(handleOpenSupport), keyEquivalent: "")
         supportItem.target = self
         menu.addItem(supportItem)
@@ -179,6 +183,10 @@ public final class StatusBarController: NSObject, NSMenuDelegate {
 
     @objc private func handleCheckUpdates() {
         updateChecker.checkForUpdates(userInitiated: true)
+    }
+
+    @objc private func handleOpenSponsors() {
+        NSWorkspace.shared.open(AppMetadata.githubSponsorsURL)
     }
 
     @objc private func handleOpenSupport() {
