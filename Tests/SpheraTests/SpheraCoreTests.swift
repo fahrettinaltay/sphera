@@ -194,11 +194,12 @@ struct SpheraCoreTests {
         #expect(!SemVer.isNewer("1.0.0", than: "1.0.0"))
 
         let json = """
-        {"tag_name":"v1.1.0","html_url":"https://github.com/fahrettinaltay/sphera/releases/tag/v1.1.0","body":"Added app icon"}
+        {"tag_name":"v1.1.0","html_url":"https://github.com/fahrettinaltay/sphera/releases/tag/v1.1.0","body":"Added app icon","assets":[{"name":"Sphera-v1.1.0.zip","browser_download_url":"https://github.com/fahrettinaltay/sphera/releases/download/v1.1.0/Sphera-v1.1.0.zip"}]}
         """.data(using: .utf8)!
         let parsed = try #require(UpdateChecker.parseReleaseJSON(data: json, fallbackURL: AppMetadata.releasesPageURL))
         #expect(parsed.version == "1.1.0")
         #expect(parsed.releaseNotes == "Added app icon")
+        #expect(parsed.zipAssetURL?.lastPathComponent == "Sphera-v1.1.0.zip")
     }
 
     // MARK: - Helpers
