@@ -61,6 +61,10 @@ public final class StatusBarController: NSObject, NSMenuDelegate {
             statusTitle = "@\(viewModel.username)"
         }
 
+        let brandItem = NSMenuItem(title: AppMetadata.brandTitle, action: #selector(handleOpenGitHub), keyEquivalent: "")
+        brandItem.target = self
+        menu.addItem(brandItem)
+
         let headerItem = NSMenuItem(title: statusTitle, action: nil, keyEquivalent: "")
         headerItem.isEnabled = false
         menu.addItem(headerItem)
@@ -142,6 +146,12 @@ public final class StatusBarController: NSObject, NSMenuDelegate {
 
         menu.addItem(.separator())
 
+        let supportItem = NSMenuItem(title: "☕ Buy Me a Coffee", action: #selector(handleOpenSupport), keyEquivalent: "")
+        supportItem.target = self
+        menu.addItem(supportItem)
+
+        menu.addItem(.separator())
+
         let quitItem = NSMenuItem(title: "Quit Sphera", action: #selector(handleQuit), keyEquivalent: "q")
         quitItem.target = self
         menu.addItem(quitItem)
@@ -153,6 +163,14 @@ public final class StatusBarController: NSObject, NSMenuDelegate {
         build(sub)
         parent.submenu = sub
         return parent
+    }
+
+    @objc private func handleOpenGitHub() {
+        NSWorkspace.shared.open(AppMetadata.githubRepoURL)
+    }
+
+    @objc private func handleOpenSupport() {
+        NSWorkspace.shared.open(AppMetadata.buyMeACoffeeURL)
     }
 
     @objc private func handleRefresh() {

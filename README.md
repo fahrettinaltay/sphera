@@ -8,6 +8,7 @@
 [![Swift](https://img.shields.io/badge/Swift-5.9%2B-F05138?logo=swift&logoColor=white)](https://swift.org/)
 [![CI](https://github.com/fahrettinaltay/sphera/actions/workflows/ci.yml/badge.svg)](https://github.com/fahrettinaltay/sphera/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22C55E.svg)](LICENSE)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support-FFDD00?logo=buy-me-a-coffee&logoColor=000000)](https://buymeacoffee.com/fahrettinaltay)
 
 **Sphera** is a lightweight, native macOS desktop wallpaper widget that renders your live **GitHub contribution graph**, streaks, and daily activity directly onto your desktop wallpaper—sitting cleanly behind your desktop icons across all Spaces with near-zero idle CPU usage.
 
@@ -137,6 +138,14 @@ swift test --enable-swift-testing --disable-xctest
 ./uninstall.sh          # Stops LaunchAgent and removes ~/Applications/Sphera.app
 ./uninstall.sh --purge  # Also removes local config, cache, and logs
 ```
+
+---
+
+## Support
+
+If **Sphera** brightens your desktop and you'd like to support independent open-source macOS tools:
+
+[![Buy Me a Coffee](https://img.shields.io/badge/☕%20Buy%20Me%20a%20Coffee-fahrettinaltay-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=000000)](https://buymeacoffee.com/fahrettinaltay)
 
 ---
 

@@ -8,6 +8,7 @@
 [![Swift](https://img.shields.io/badge/Swift-5.9%2B-F05138?logo=swift&logoColor=white)](https://swift.org/)
 [![CI](https://github.com/fahrettinaltay/sphera/actions/workflows/ci.yml/badge.svg)](https://github.com/fahrettinaltay/sphera/actions/workflows/ci.yml)
 [![Lisans: MIT](https://img.shields.io/badge/Lisans-MIT-22C55E.svg)](LICENSE)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Destek%20Ol-FFDD00?logo=buy-me-a-coffee&logoColor=000000)](https://buymeacoffee.com/fahrettinaltay)
 
 **Sphera**, canlı **GitHub katkı (contribution) grafiğini**, aktif serini (streak) ve günlük commit aktiviteni doğrudan macOS masaüstü duvar kağıdının üzerine çizen hafif ve tamamen native bir uygulamadır. Tüm çalışma alanlarında (Spaces) masaüstü ikonlarının hemen altında durur ve boştayken fiilen **%0 CPU** tüketir.
 
@@ -137,6 +138,14 @@ swift test --enable-swift-testing --disable-xctest
 ./uninstall.sh          # LaunchAgent'ı durdurur ve ~/Applications/Sphera.app'i siler
 ./uninstall.sh --purge  # Yerel ayar, önbellek ve log dosyalarını da temizler
 ```
+
+---
+
+## Destek Ol
+
+**Sphera** masaüstünü güzelleştiriyorsa ve açık kaynak macOS araçlarının gelişmesine destek olmak istersen:
+
+[![Buy Me a Coffee](https://img.shields.io/badge/☕%20Buy%20Me%20a%20Coffee-fahrettinaltay-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=000000)](https://buymeacoffee.com/fahrettinaltay)
 
 ---
 
