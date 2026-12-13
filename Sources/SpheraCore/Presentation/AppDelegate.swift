@@ -9,11 +9,17 @@ public final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegat
     private var hostingView: NSHostingView<DesktopHeatmapView>?
     private let viewModel: ContributionViewModel
     private let loginItem: LoginItemManaging
+    private let updateChecker: UpdateChecker
     private var statusBarController: StatusBarController?
 
-    public init(viewModel: ContributionViewModel, loginItem: LoginItemManaging) {
+    public init(
+        viewModel: ContributionViewModel,
+        loginItem: LoginItemManaging,
+        updateChecker: UpdateChecker? = nil
+    ) {
         self.viewModel = viewModel
         self.loginItem = loginItem
+        self.updateChecker = updateChecker ?? UpdateChecker()
     }
 
     public func applicationDidFinishLaunching(_ notification: Notification) {
@@ -24,6 +30,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegat
         let controller = StatusBarController(
             viewModel: viewModel,
             loginItem: loginItem,
+            updateChecker: updateChecker,
             onSelectPresetPosition: { [weak self] preset in
                 self?.snapToPreset(preset)
             },
@@ -32,6 +39,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegat
         )
         controller.setup()
         self.statusBarController = controller
+        updateChecker.startPeriodicChecks()
 
         if !viewModel.weeks.isEmpty {
             updateWindowFrame(preserveCenterIfCustom: false, animated: false)

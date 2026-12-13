@@ -6,6 +6,7 @@ public final class StatusBarController: NSObject, NSMenuDelegate {
     private var statusItem: NSStatusItem?
     private let viewModel: ContributionViewModel
     private let loginItem: LoginItemManaging
+    private let updateChecker: UpdateChecker
     private let onSelectPresetPosition: (WidgetPosition) -> Void
     private let onConfigure: () -> Void
     private let onQuit: () -> Void
@@ -13,12 +14,14 @@ public final class StatusBarController: NSObject, NSMenuDelegate {
     public init(
         viewModel: ContributionViewModel,
         loginItem: LoginItemManaging,
+        updateChecker: UpdateChecker? = nil,
         onSelectPresetPosition: @escaping (WidgetPosition) -> Void,
         onConfigure: @escaping () -> Void,
         onQuit: @escaping () -> Void
     ) {
         self.viewModel = viewModel
         self.loginItem = loginItem
+        self.updateChecker = updateChecker ?? UpdateChecker()
         self.onSelectPresetPosition = onSelectPresetPosition
         self.onConfigure = onConfigure
         self.onQuit = onQuit
@@ -146,6 +149,11 @@ public final class StatusBarController: NSObject, NSMenuDelegate {
 
         menu.addItem(.separator())
 
+        let updateTitle = updateChecker.availableUpdate.map { "✨ Update Available (\($0.tagName))…" } ?? "Check for Updates…"
+        let updateItem = NSMenuItem(title: updateTitle, action: #selector(handleCheckUpdates), keyEquivalent: "")
+        updateItem.target = self
+        menu.addItem(updateItem)
+
         let supportItem = NSMenuItem(title: "☕ Buy Me a Coffee", action: #selector(handleOpenSupport), keyEquivalent: "")
         supportItem.target = self
         menu.addItem(supportItem)
@@ -167,6 +175,10 @@ public final class StatusBarController: NSObject, NSMenuDelegate {
 
     @objc private func handleOpenGitHub() {
         NSWorkspace.shared.open(AppMetadata.githubRepoURL)
+    }
+
+    @objc private func handleCheckUpdates() {
+        updateChecker.checkForUpdates(userInitiated: true)
     }
 
     @objc private func handleOpenSupport() {

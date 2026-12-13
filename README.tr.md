@@ -1,3 +1,7 @@
+<p align="left">
+  <img src="assets/icon.png" alt="Sphera uygulama simgesi" width="76" />
+</p>
+
 # Sphera
 
 <p align="left">

@@ -187,6 +187,20 @@ struct SpheraCoreTests {
         #expect(vm.statusMessage != nil)
     }
 
+    @Test("Compares semantic versions and parses GitHub release payloads accurately")
+    func semVerAndReleaseParsing() throws {
+        #expect(SemVer.isNewer("v1.1.0", than: "1.0.0"))
+        #expect(SemVer.isNewer("v2.0.0", than: "1.9.9"))
+        #expect(!SemVer.isNewer("1.0.0", than: "1.0.0"))
+
+        let json = """
+        {"tag_name":"v1.1.0","html_url":"https://github.com/fahrettinaltay/sphera/releases/tag/v1.1.0","body":"Added app icon"}
+        """.data(using: .utf8)!
+        let parsed = try #require(UpdateChecker.parseReleaseJSON(data: json, fallbackURL: AppMetadata.releasesPageURL))
+        #expect(parsed.version == "1.1.0")
+        #expect(parsed.releaseNotes == "Added app icon")
+    }
+
     // MARK: - Helpers
 
     private func makeWeek(counts: [Int]) -> ContributionWeek {

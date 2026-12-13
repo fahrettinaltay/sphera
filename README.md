@@ -1,3 +1,7 @@
+<p align="left">
+  <img src="assets/icon.png" alt="Sphera app icon" width="76" />
+</p>
+
 # Sphera
 
 <p align="left">
