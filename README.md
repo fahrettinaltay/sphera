@@ -1,5 +1,9 @@
 # Sphera
 
+<p align="left">
+  <strong>English</strong> · <a href="README.tr.md">Türkçe</a>
+</p>
+
 [![macOS](https://img.shields.io/badge/macOS-13.0%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/)
 [![Swift](https://img.shields.io/badge/Swift-5.9%2B-F05138?logo=swift&logoColor=white)](https://swift.org/)
 [![CI](https://github.com/fahrettinaltay/sphera/actions/workflows/ci.yml/badge.svg)](https://github.com/fahrettinaltay/sphera/actions/workflows/ci.yml)
