@@ -1,0 +1,24 @@
+# Swift Package Manager & build artifacts
+.build/
+.swiftpm/
+build/
+*.xcodeproj
+*.xcworkspace
+DerivedData/
+
+# Compiled binaries & app bundles
+/Sphera
+/Sphera.app/
+/desktop-mey
+/DesktopMey.app/
+/DesktopMey.swift
+
+# Local secrets & runtime data
+config.json
+cache.json
+.env
+*.log
+
+# macOS & unrelated local files
+.DS_Store
+*.deb
