@@ -1,0 +1,121 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+APP_NAME="Sphera"
+BUNDLE_ID="com.sphera.app"
+INSTALL_DIR="$HOME/Applications"
+APP_BUNDLE="$INSTALL_DIR/$APP_NAME.app"
+LAUNCH_AGENTS_DIR="$HOME/Library/LaunchAgents"
+PLIST_PATH="$LAUNCH_AGENTS_DIR/$BUNDLE_ID.plist"
+APP_SUPPORT_DIR="$HOME/Library/Application Support/$APP_NAME"
+LOGS_DIR="$HOME/Library/Logs/$APP_NAME"
+UID_NUM="$(id -u)"
+
+echo "==> Building $APP_NAME (release)..."
+cd "$SCRIPT_DIR"
+swift build -c release
+
+BIN_PATH="$SCRIPT_DIR/.build/release/$APP_NAME"
+BUNDLE_STAGE="$SCRIPT_DIR/build/$APP_NAME.app"
+rm -rf "$BUNDLE_STAGE"
+mkdir -p "$BUNDLE_STAGE/Contents/MacOS" "$BUNDLE_STAGE/Contents/Resources"
+cp "$BIN_PATH" "$BUNDLE_STAGE/Contents/MacOS/$APP_NAME"
+
+cat > "$BUNDLE_STAGE/Contents/Info.plist" <<EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>en</string>
+    <key>CFBundleDisplayName</key>
+    <string>$APP_NAME</string>
+    <key>CFBundleExecutable</key>
+    <string>$APP_NAME</string>
+    <key>CFBundleIdentifier</key>
+    <string>$BUNDLE_ID</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>$APP_NAME</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0.0</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>13.0</string>
+    <key>LSUIElement</key>
+    <true/>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+</dict>
+</plist>
+EOF
+
+# Ad-hoc codesign so macOS treats the app bundle cleanly
+codesign --force --deep --sign - "$BUNDLE_STAGE" >/dev/null 2>&1 || true
+
+echo "==> Stopping existing $APP_NAME instance (if any)..."
+launchctl bootout "gui/$UID_NUM/$BUNDLE_ID" 2>/dev/null || true
+pkill -x "$APP_NAME" 2>/dev/null || true
+
+echo "==> Installing to $APP_BUNDLE..."
+mkdir -p "$INSTALL_DIR"
+rm -rf "$APP_BUNDLE"
+cp -R "$BUNDLE_STAGE" "$APP_BUNDLE"
+
+# Persist GH_USERNAME & GH_TOKEN automatically if exported in current shell
+mkdir -p "$APP_SUPPORT_DIR" "$LOGS_DIR" "$LAUNCH_AGENTS_DIR"
+if [[ -n "${GH_USERNAME:-}" && -n "${GH_TOKEN:-}" ]]; then
+  echo "==> Saving GitHub credentials from environment to $APP_SUPPORT_DIR/config.json..."
+  /usr/bin/python3 -c '
+import json, os, sys
+cfg = {"username": os.environ["GH_USERNAME"], "token": os.environ["GH_TOKEN"]}
+path = sys.argv[1]
+with open(path, "w") as f:
+    json.dump(cfg, f, indent=2)
+os.chmod(path, 0o600)
+' "$APP_SUPPORT_DIR/config.json"
+fi
+
+echo "==> Configuring LaunchAgent ($PLIST_PATH)..."
+cat > "$PLIST_PATH" <<EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>$BUNDLE_ID</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>$APP_BUNDLE/Contents/MacOS/$APP_NAME</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <dict>
+        <key>SuccessfulExit</key>
+        <false/>
+    </dict>
+    <key>ProcessType</key>
+    <string>Interactive</string>
+    <key>StandardOutPath</key>
+    <string>$LOGS_DIR/stdout.log</string>
+    <key>StandardErrorPath</key>
+    <string>$LOGS_DIR/stderr.log</string>
+</dict>
+</plist>
+EOF
+
+echo "==> Starting $APP_NAME background agent..."
+launchctl bootstrap "gui/$UID_NUM" "$PLIST_PATH"
+
+echo ""
+echo "Done! $APP_NAME is now installed and set to launch automatically at every Mac login."
+echo "  - App:         $APP_BUNDLE"
+echo "  - LaunchAgent: $PLIST_PATH"
+echo "  - Logs:        $LOGS_DIR"
+echo "  - First run:   A native setup dialog will guide you to connect your GitHub account."
